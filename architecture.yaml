@@ -1,8 +1,17 @@
-# parser import boundaries (STANDARD.md ARC-1).
-declared: [.]
+# Only packages in this module and Go's standard library are permitted.
+declared: [., ./terminal, ./field, ./config, ./table]
 
 rules:
-  - name: parser depends only on the standard library
-    packages: [.]
+  - name: no external modules
+    packages: [./...]
     deny: [github.com/..., golang.org/..., go.yaml.in/..., gopkg.in/...]
     transitive: true
+  - name: the source layer has no local imports
+    packages: [.]
+    deny: [./...]
+  - name: text transformations depend on the source layer
+    packages: [./terminal, ./field]
+    only_local: [.]
+  - name: structural parsers depend only on the source and field layers
+    packages: [./config, ./table]
+    only_local: [., ./field]

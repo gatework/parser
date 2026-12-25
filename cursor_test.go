@@ -14,8 +14,8 @@ func TestCursorMultiPass(t *testing.T) {
 	content := newContent(t, source)
 	cursor := content.Cursor()
 	for line, ok := cursor.NextUnparsed(); ok; line, ok = cursor.NextUnparsed() {
-		if strings.HasPrefix(line.Text, "object ") {
-			if err := cursor.SetParsed(line.Number, true); err != nil {
+		if strings.HasPrefix(line.Text(), "object ") {
+			if err := cursor.SetParsed(line.Number(), true); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -27,9 +27,9 @@ func TestCursorMultiPass(t *testing.T) {
 	cursor.Rewind()
 	seen := []int{}
 	for line, ok := cursor.NextUnparsed(); ok; line, ok = cursor.NextUnparsed() {
-		seen = append(seen, line.Number)
-		if strings.HasPrefix(line.Text, "rule ") {
-			if err := cursor.SetParsed(line.Number, true); err != nil {
+		seen = append(seen, line.Number())
+		if strings.HasPrefix(line.Text(), "rule ") {
+			if err := cursor.SetParsed(line.Number(), true); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -48,7 +48,7 @@ func TestCursorMultiPass(t *testing.T) {
 		t.Fatal("marking moved the reader back from eof")
 	}
 	cursor.Rewind()
-	if line, ok := cursor.NextUnparsed(); !ok || line.Number != 2 {
+	if line, ok := cursor.NextUnparsed(); !ok || line.Number() != 2 {
 		t.Fatalf("unmarked line was not revisited: %#v, %v", line, ok)
 	}
 	if content.Text() != source || content.Cursor().UnparsedText() != source {
@@ -61,7 +61,7 @@ func TestCursorNavigation(t *testing.T) {
 	if cursor.Position() != 0 || cursor.Prev() {
 		t.Fatal("invalid head position")
 	}
-	if line, ok := cursor.Peek(); !ok || line.Number != 1 || cursor.Position() != 0 {
+	if line, ok := cursor.Peek(); !ok || line.Number() != 1 || cursor.Position() != 0 {
 		t.Fatal("peek moved the cursor")
 	}
 	cursor.Next()
@@ -71,10 +71,10 @@ func TestCursorNavigation(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if line, ok := cursor.Next(); !ok || line.Number != 2 || line.Text != "" {
+	if line, ok := cursor.Next(); !ok || line.Number() != 2 || line.Text() != "" {
 		t.Fatal("Next did not return the parsed empty physical line")
 	}
-	if line, ok := cursor.NextUnparsed(); !ok || line.Number != 3 {
+	if line, ok := cursor.NextUnparsed(); !ok || line.Number() != 3 {
 		t.Fatal("next unparsed line is wrong")
 	}
 	for range 2 {
@@ -88,19 +88,19 @@ func TestCursorNavigation(t *testing.T) {
 	if !cursor.Prev() || cursor.Position() != 2 {
 		t.Fatal("Prev failed at eof")
 	}
-	if line, ok := cursor.Peek(); !ok || line.Number != 3 {
+	if line, ok := cursor.Peek(); !ok || line.Number() != 3 {
 		t.Fatal("Prev did not move one physical line")
 	}
 	for range 2 {
 		if err := cursor.Restore(checkpoint); err != nil || cursor.Position() != 1 {
 			t.Fatalf("restore: %v, position %d", err, cursor.Position())
 		}
-		if line, ok := cursor.NextUnparsed(); !ok || line.Number != 3 {
+		if line, ok := cursor.NextUnparsed(); !ok || line.Number() != 3 {
 			t.Fatal("restore changed parsed flags")
 		}
 	}
 	cursor.Rewind()
-	if line, ok := cursor.NextUnparsed(); !ok || line.Number != 3 {
+	if line, ok := cursor.NextUnparsed(); !ok || line.Number() != 3 {
 		t.Fatal("rewind changed parsed flags")
 	}
 	if cursor.UnparsedText() != "c\r\n" {
@@ -169,18 +169,18 @@ func TestCursorFlags(t *testing.T) {
 func TestCursorUnparsedIsolation(t *testing.T) {
 	cursor := newContent(t, "a\r\nb\rc").Cursor()
 	pending := cursor.UnparsedLines()
-	pending[0].Raw = "changed"
+	pending[0] = parser.Line{}
 	if cursor.UnparsedText() != "a\r\nb\rc" {
 		t.Fatal("returned slice changed source")
 	}
 	if err := cursor.SetParsed(2, true); err != nil {
 		t.Fatal(err)
 	}
-	if pending[1].Raw != "b\r" || cursor.UnparsedText() != "a\r\nc" {
+	if pending[1].Raw() != "b\r" || cursor.UnparsedText() != "a\r\nc" {
 		t.Fatal("remaining source or prior snapshot changed")
 	}
 	lines := cursor.UnparsedLines()
-	if len(lines) != 2 || lines[0].Number != 1 || lines[1].Number != 3 {
+	if len(lines) != 2 || lines[0].Number() != 1 || lines[1].Number() != 3 {
 		t.Fatal("unparsed lines lost source numbering")
 	}
 	for _, number := range []int{1, 3} {
@@ -212,7 +212,7 @@ func TestCursorZeroValue(t *testing.T) {
 	if err := cursor.SetParsed(1, true); !errors.Is(err, parser.ErrLineRange) {
 		t.Fatalf("empty cursor accepted a flag: %v", err)
 	}
-	if cursor.Content() != nil || cursor.UnparsedCount() != 0 {
+	if cursor.Content() != (parser.Content{}) || cursor.UnparsedCount() != 0 {
 		t.Fatal("zero cursor reported a source")
 	}
 	if err := cursor.Seek(0); err != nil {
@@ -241,7 +241,7 @@ func TestContentConcurrentCursors(t *testing.T) {
 			}
 			count := 0
 			for line, ok := cursor.NextUnparsed(); ok; line, ok = cursor.NextUnparsed() {
-				if line.Number == chosen {
+				if line.Number() == chosen {
 					t.Fatal("parsed line returned")
 				}
 				count++
@@ -296,8 +296,8 @@ func TestCursorUnparsedIterator(t *testing.T) {
 	unparsed := cursor.Unparsed()
 	numbers := []int{}
 	for line := range unparsed {
-		numbers = append(numbers, line.Number)
-		if line.Number == 1 {
+		numbers = append(numbers, line.Number())
+		if line.Number() == 1 {
 			if err := cursor.SetParsed(2, false); err != nil {
 				t.Fatal(err)
 			}
@@ -316,7 +316,7 @@ func TestCursorUnparsedIterator(t *testing.T) {
 		t.Fatal("repeat traversal did not observe current flags")
 	}
 	for line := range unparsed {
-		if line.Number != 2 {
+		if line.Number() != 2 {
 			t.Fatal("early-stop traversal started at the wrong line")
 		}
 		break
@@ -351,7 +351,7 @@ func TestCursorSeek(t *testing.T) {
 	if !ok {
 		t.Fatal("offset not found")
 	}
-	if err := cursor.Seek(line.Number - 1); err != nil {
+	if err := cursor.Seek(line.Number() - 1); err != nil {
 		t.Fatal(err)
 	}
 	if next, ok := cursor.Next(); !ok || next != line {
@@ -366,7 +366,7 @@ func TestCursorSeek(t *testing.T) {
 	if err := cursor.Seek(0); err != nil {
 		t.Fatal(err)
 	}
-	if next, _ := cursor.NextUnparsed(); next.Number != 1 {
+	if next, _ := cursor.NextUnparsed(); next.Number() != 1 {
 		t.Fatal("Seek changed parsed flags or position")
 	}
 	if flag, _ := cursor.IsParsed(2); !flag {

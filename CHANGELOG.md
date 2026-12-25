@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.3.0
+
+2026-12-25
+
+### Added
+
+- Source spans, projected views, fragment provenance, byte-level coverage,
+  bounded diagnostics and per-stage strict parsing.
+- Optional terminal cleanup, argument and labelled record parsing, configuration
+  trees, and table assembly across continuation lines and repeated headers.
+- Cross-package examples, fuzz targets for each parsing layer and benchmarks
+  at 16 MiB / 200,000 lines and 64 MiB / 1,000,000 lines.
+
+### Changed
+
+- **Breaking.** `New` and `Read` take context first and return a `Content` value.
+  `Cursor.Content` returns the same immutable handle. `Line` exposes methods.
+  See the [migration guide](https://github.com/gatework/parser/blob/v0.3.0/docs/migration-v0.3.md).
+- Bound index growth and fill owned blocks directly during ingestion. A
+  checkpoint retains a cursor identity without retaining source storage.
+- Hide raw line text and underlying reader messages in default formatting.
+  Reader failures remain inspectable through the error chain.
+
+### Removed
+
+- `NewWithContext` and `ReadWithContext`. Use the context-first constructors.
+
 ## v0.2.2
 
 2026-11-15

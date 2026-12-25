@@ -10,13 +10,13 @@ import (
 )
 
 func ExampleNew() {
-	content, err := parser.New("  alpha\r\nbeta", parser.Limits{})
+	content, err := parser.New(context.Background(), "  alpha\r\nbeta", parser.Limits{})
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
 	for line := range content.All() {
-		fmt.Printf("%d: text=%q raw=%q\n", line.Number, line.Text, line.Raw)
+		fmt.Printf("%d: text=%q raw=%q\n", line.Number(), line.Text(), line.Raw())
 	}
 	// Output:
 	// 1: text="  alpha" raw="  alpha\r\n"
@@ -25,7 +25,7 @@ func ExampleNew() {
 
 func ExampleRead() {
 	reader := strings.NewReader("one\ntwo\n")
-	content, err := parser.Read(reader, parser.Limits{MaxBytes: 1024, MaxLines: 10})
+	content, err := parser.Read(context.Background(), reader, parser.Limits{MaxBytes: 1024, MaxLines: 10})
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -35,7 +35,7 @@ func ExampleRead() {
 }
 
 func ExampleCursor() {
-	content, err := parser.New("rule allow\r\nobject host\nunknown option\n", parser.Limits{})
+	content, err := parser.New(context.Background(), "rule allow\r\nobject host\nunknown option\n", parser.Limits{})
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -45,11 +45,11 @@ func ExampleCursor() {
 	for _, prefix := range []string{"object ", "rule "} {
 		cursor.Rewind()
 		for line, ok := cursor.NextUnparsed(); ok; line, ok = cursor.NextUnparsed() {
-			if !strings.HasPrefix(line.Text, prefix) {
+			if !strings.HasPrefix(line.Text(), prefix) {
 				continue // Leave this line available to subsequent passes.
 			}
-			fmt.Println(line.Text)
-			if err := cursor.SetParsed(line.Number, true); err != nil {
+			fmt.Println(line.Text())
+			if err := cursor.SetParsed(line.Number(), true); err != nil {
 				fmt.Println(err)
 				return
 			}
@@ -62,10 +62,10 @@ func ExampleCursor() {
 	// remaining: "unknown option\n"
 }
 
-func ExampleReadWithContext() {
+func ExampleRead_limits() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	_, err := parser.ReadWithContext(ctx, strings.NewReader("first\nnext"), parser.Limits{MaxLines: 1})
+	_, err := parser.Read(ctx, strings.NewReader("first\nnext"), parser.Limits{MaxLines: 1})
 	if limit, ok := errors.AsType[*parser.LimitError](err); ok {
 		fmt.Printf("%s: limit %d, observed %d\n", limit.Resource, limit.Limit, limit.Observed)
 	}
@@ -73,20 +73,20 @@ func ExampleReadWithContext() {
 }
 
 func ExampleContent_LineAt() {
-	content, err := parser.New("allow\r\ndeny", parser.Limits{})
+	content, err := parser.New(context.Background(), "allow\r\ndeny", parser.Limits{})
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
 	// The LF at byte offset 6 belongs to the first line.
 	if line, ok := content.LineAt(6); ok {
-		fmt.Printf("%d: %q\n", line.Number, line.Text)
+		fmt.Printf("%d: %q\n", line.Number(), line.Text())
 	}
 	// Output: 1: "allow"
 }
 
 func ExampleCursor_SetParsedRange() {
-	content, err := parser.New("begin\n  item host\nend\npending\n", parser.Limits{})
+	content, err := parser.New(context.Background(), "begin\n  item host\nend\npending\n", parser.Limits{})
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -99,7 +99,7 @@ func ExampleCursor_SetParsedRange() {
 		return
 	}
 	for line := range cursor.Unparsed() {
-		fmt.Printf("%d: %s\n", line.Number, line.Text)
+		fmt.Printf("%d: %s\n", line.Number(), line.Text())
 	}
 	fmt.Println("position:", cursor.Position())
 	// Output:
@@ -108,7 +108,7 @@ func ExampleCursor_SetParsedRange() {
 }
 
 func ExampleCursor_Seek() {
-	content, err := parser.New("hostname edge\nbanner motd ^\nwelcome\n^\nntp server 192.0.2.1\n", parser.Limits{})
+	content, err := parser.New(context.Background(), "hostname edge\nbanner motd ^\nwelcome\n^\nntp server 192.0.2.1\n", parser.Limits{})
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -119,17 +119,17 @@ func ExampleCursor_Seek() {
 		return
 	}
 	cursor := content.Cursor()
-	if err := cursor.Seek(line.Number - 1); err != nil {
+	if err := cursor.Seek(line.Number() - 1); err != nil {
 		fmt.Println(err)
 		return
 	}
 	next, _ := cursor.Next()
-	fmt.Printf("%d: %s\n", next.Number, next.Text)
+	fmt.Printf("%d: %s\n", next.Number(), next.Text())
 	// Output: 2: banner motd ^
 }
 
 func ExampleContent_Span() {
-	content, err := parser.New("hostname edge\nbanner motd ^\nwelcome\r\n^\nntp server 192.0.2.1\n", parser.Limits{})
+	content, err := parser.New(context.Background(), "hostname edge\nbanner motd ^\nwelcome\r\n^\nntp server 192.0.2.1\n", parser.Limits{})
 	if err != nil {
 		fmt.Println(err)
 		return

@@ -36,7 +36,7 @@ jobs:
           cache: false
       - name: Check (STANDARD.md MOD-5)
         run: make check
-      - name: Fuzz indexing and cursors
+      - name: Fuzz indexing, cursors and CLI parsing
         if: matrix.go == '1.27.x'
         run: make fuzz
 

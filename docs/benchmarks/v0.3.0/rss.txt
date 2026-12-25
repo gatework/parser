@@ -1,0 +1,36 @@
+before BenchmarkIngestion/default/Read    	       1	  18049125 ns/op	 929.53 MB/s	95688144 B/op	      60 allocs/op
+before             85360640  maximum resident set size
+before             82461248  peak memory footprint
+before BenchmarkIngestion/default/Read    	       1	  18415208 ns/op	 911.05 MB/s	95688144 B/op	      60 allocs/op
+before             73924608  maximum resident set size
+before             71025216  peak memory footprint
+before BenchmarkIngestion/default/Read    	       1	  18418667 ns/op	 910.88 MB/s	95688144 B/op	      60 allocs/op
+before             74039296  maximum resident set size
+before             71139880  peak memory footprint
+before BenchmarkIngestion/large/Read    	       1	  76812458 ns/op	 873.67 MB/s	376829392 B/op	      73 allocs/op
+before            267419648  maximum resident set size
+before            264618704  peak memory footprint
+before BenchmarkIngestion/large/Read    	       1	  72172208 ns/op	 929.84 MB/s	376829408 B/op	      74 allocs/op
+before            310509568  maximum resident set size
+before            307725032  peak memory footprint
+before BenchmarkIngestion/large/Read    	       1	  74196709 ns/op	 904.47 MB/s	376829408 B/op	      74 allocs/op
+before            310329344  maximum resident set size
+before            307544832  peak memory footprint
+after BenchmarkIngestion/default/Read    	       1	  15814333 ns/op	1060.89 MB/s	37258168 B/op	      39 allocs/op
+after             61849600  maximum resident set size
+after             58917440  peak memory footprint
+after BenchmarkIngestion/default/Read    	       1	  17465500 ns/op	 960.59 MB/s	37258168 B/op	      39 allocs/op
+after             61587456  maximum resident set size
+after             58671656  peak memory footprint
+after BenchmarkIngestion/default/Read    	       1	  15246166 ns/op	1100.42 MB/s	37258168 B/op	      39 allocs/op
+after             61521920  maximum resident set size
+after             58606144  peak memory footprint
+after BenchmarkIngestion/large/Read    	       1	  61671875 ns/op	1088.16 MB/s	150611768 B/op	      54 allocs/op
+after            221298688  maximum resident set size
+after            218448544  peak memory footprint
+after BenchmarkIngestion/large/Read    	       1	  63607083 ns/op	1055.05 MB/s	150611768 B/op	      54 allocs/op
+after            221446144  maximum resident set size
+after            218628792  peak memory footprint
+after BenchmarkIngestion/large/Read    	       1	  60983375 ns/op	1100.45 MB/s	150611768 B/op	      54 allocs/op
+after            221429760  maximum resident set size
+after            218628792  peak memory footprint

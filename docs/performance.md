@@ -1,5 +1,76 @@
 # 文本配置解析性能记录
 
+## v0.3.0 开发版　2026-12-25
+
+本轮以 `v0.2.2`（`0e01b49`）为根包基线。两版都使用 Apple M5、darwin/arm64、Go 1.27.4、`GOWORK=off`、`GOFLAGS=-mod=readonly` 和单 CPU。每组 10 轮串行交替，奇数轮先跑基线，偶数轮先跑新版。统计工具为 `golang.org/x/perf/cmd/benchstat@v0.0.0-20261117185222-4febdb082b2c`。Go 1.26.12、1.27.5 用于工程检查，未混入性能样本。
+
+### 原文与游标
+
+`BenchmarkIngestion` 精确填满两个上限，交替使用 LF 和 CRLF。构造输入不计时，`Read` 重置同一个 `strings.Reader`。表中每次操作的累计分配量取自 [10 轮专项复测](benchmarks/v0.3.0/ingestion-comparison.txt)，与[全套根包对照](benchmarks/v0.3.0/comparison.txt)一致。
+
+| 工作负载 | v0.2.2 MiB/op | v0.3.0 MiB/op | 变化 | 每次分配次数 |
+|---|---:|---:|---:|---:|
+| 16 MiB、20 万行 New | 8.013 | 3.563 | −55.54% | 34 → 19 |
+| 16 MiB、20 万行 Read | 91.26 | 35.53 | −61.06% | 60 → 39 |
+| 64 MiB、100 万行 New | 39.78 | 15.66 | −60.62% | 41 → 21 |
+| 64 MiB、100 万行 Read | 359.4 | 143.6 | −60.03% | 73 → 54 |
+
+- 两组 `Read` 都达到累计分配量下降至少 30% 的目标。增量索引按行数预算几何扩容。读取分块从 4 KiB 增长至最多 4 MiB，每次向 Reader 请求最多 32 KiB。第一轮原型的 1 MiB 块导致大输入分配次数升至 102 次，调整后为 54 次。单块直接转换，大输入只做一次最终合并。
+- 20 万短行的 `Lines` 从 10.688 降至 3.055 MiB/op。`All` 和各档 `Unparsed` 在遍历期间仍为 0 B/op。`UnparsedText` 只分配拼接结果。16 MiB 单一长行的 `New` 分配从 32.21 到 32.27 KiB/op，增加 0.17%。
+- 同机耗时波动明显。全套及专项样本中，两档 `Read` 的时间差都未达到统计显著性。专项默认规模的耗时中位数从 68.38 ms 到 102.27 ms（p=0.739），全套对应值从 29.51 ms 到 25.26 ms（p=0.393）。未发现统计显著且超过 5% 的根包耗时退化，不能据此承诺吞吐增益或排除小幅退化。
+- 另用 macOS `/usr/bin/time -l` 运行 `Read`，每个规模每版开三个独立进程，各执行一次。取最大常驻集的中位数，默认规模约 70.6 → 58.7 MiB，大规模约 296.0 → 211.2 MiB。[RSS 样本](benchmarks/v0.3.0/rss.txt)包含输入、运行时和测试进程开销。该指标与累计分配量、存活堆大小含义不同。
+
+### 配置树与其他新增能力
+
+`BenchmarkParseLarge` 使用等量的接口行和缩进描述行，预先建立原文，独立计量配置解析。配置树是新增能力，[10 轮对照](benchmarks/v0.3.0/config-comparison.txt)比较此次开发中同一解析器的两种节点切片增长方式。每轮每种规模各解析一次。
+
+| 配置树 | 初版自动扩容 MiB/op | 按需倍增、受项数上限约束 MiB/op | 变化 | 每次分配次数 |
+|---|---:|---:|---:|---:|
+| 16 MiB、20 万行 | 61.37 | 32.00 | −47.86% | 36 → 20 |
+| 64 MiB、100 万行 | 373.9 | 125.0 | −66.55% | 44 → 22 |
+
+[新增功能的单次样本](benchmarks/v0.3.0/cli.txt)覆盖视图、来源映射、预先创建的 Coverage、清洗、参数、标签记录、四种配置结构、树遍历、定宽、空白及分页表格。该组用于建立后续基线。片段反查、已分配位图的标记遍历和树遍历均为 0 B/op。颜色及分页清洗需要额外的可见文本和映射记录。单次结果不能证明版本间速度变化。
+
+### 复现方法与原始样本
+
+[全套旧版](benchmarks/v0.3.0/before.txt) · [全套新版](benchmarks/v0.3.0/after.txt) · [专项旧版](benchmarks/v0.3.0/before-focus.txt) · [专项新版](benchmarks/v0.3.0/current-focus.txt) · [树初版](benchmarks/v0.3.0/config-start.txt) · [树优化版](benchmarks/v0.3.0/config-final.txt)
+
+全套根包使用 150 ms。随后完善了读取失败时的脱敏路径，重新构建二进制，用 100 ms 复测 `^BenchmarkIngestion$`。以下命令在临时目录为 v0.2.2 补上相同输入及工作量的基准，只适配旧构造器和行字段。应交替执行两版二进制，避免同时跑其他负载。
+
+```sh
+export GOWORK=off GOFLAGS=-mod=readonly GOTOOLCHAIN=local
+d=$(mktemp -d)
+mkdir "$d/base"
+git archive v0.2.2 | tar -x -C "$d/base"
+sed -e 's/b.Context(), //g' -e 's/(parser.Content{})/nil/g' \
+    -e 's/line.Text()/line.Text/g' content_bench_test.go > "$d/base/content_bench_test.go"
+go -C "$d/base" test -c -o "$d/before.test" .
+go test -c -o "$d/after.test" .
+for i in 1 2 3 4 5 6 7 8 9 10; do
+    if [ "$((i % 2))" = 1 ]; then
+        set -- before after
+    else
+        set -- after before
+    fi
+    for name in "$@"; do
+        "$d/$name.test" -test.run='^$' -test.bench=. -test.cpu=1 \
+            -test.benchmem -test.benchtime=150ms -test.count=1 >> "$d/$name.txt"
+    done
+done
+go run golang.org/x/perf/cmd/benchstat@v0.0.0-20261117185222-4febdb082b2c \
+    "$d/before.txt" "$d/after.txt"
+go test -bench='^BenchmarkParseLarge$' -run='^$' -cpu=1 -benchtime=1x -benchmem ./config
+go test -p=1 -run='^$' -bench='^Benchmark(View|Clean|Parse|TreeWalk|Split)$' \
+    -benchtime=150ms -benchmem -cpu=1 -count=1 ./...
+```
+
+---
+
+## 历史结果
+
+以下为旧接口和当时工具链的测量记录。当前版本请使用上方方法。
+
+
 2026-11-07，本轮保持现有 Content/Cursor API，增加增量索引、协作式取消、
 迭代器、字节位置定位和区间标记。性能结论来自同机、同工具链的基线与最终实现对照。
 

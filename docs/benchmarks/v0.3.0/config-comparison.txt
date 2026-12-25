@@ -1,0 +1,27 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser/config
+cpu: Apple M5
+                   │ config-start.txt │           config-final.txt            │
+                   │      sec/op      │    sec/op      vs base                │
+ParseLarge/default      74.11m ± 154%   67.75m ± 100%        ~ (p=0.393 n=10)
+ParseLarge/large        731.3m ±  89%   638.5m ± 138%        ~ (p=0.796 n=10)
+geomean                 232.8m          208.0m         -10.66%
+
+                   │ config-start.txt │            config-final.txt             │
+                   │       B/s        │       B/s        vs base                │
+ParseLarge/default     216.1Mi ±  61%    236.3Mi ±  50%        ~ (p=0.393 n=10)
+ParseLarge/large       90.17Mi ± 146%   100.68Mi ± 134%        ~ (p=0.796 n=10)
+geomean                139.6Mi           154.2Mi         +10.48%
+
+                   │ config-start.txt │           config-final.txt           │
+                   │       B/op       │     B/op      vs base                │
+ParseLarge/default       61.37Mi ± 0%   32.00Mi ± 0%  -47.86% (p=0.000 n=10)
+ParseLarge/large         373.9Mi ± 0%   125.0Mi ± 0%  -66.55% (p=0.000 n=10)
+geomean                  151.5Mi        63.26Mi       -58.24%
+
+                   │ config-start.txt │          config-final.txt          │
+                   │    allocs/op     │ allocs/op   vs base                │
+ParseLarge/default         36.00 ± 0%   20.00 ± 0%  -44.44% (p=0.000 n=10)
+ParseLarge/large           44.00 ± 0%   22.00 ± 0%  -50.00% (p=0.000 n=10)
+geomean                    39.80        20.98       -47.30%

@@ -15,11 +15,11 @@ const (
 var (
 	// ErrInvalidLimits indicates a negative limit.
 	ErrInvalidLimits = errors.New("parser: invalid limits")
-	// ErrLimit indicates that the source exceeds a configured limit.
+	// ErrLimit indicates that the input or result exceeds a configured limit.
 	ErrLimit = errors.New("parser: source limit exceeded")
 )
 
-// Resource names the source dimension bounded by Limits.
+// Resource names a bounded input or parsing dimension.
 type Resource string
 
 const (
@@ -27,10 +27,28 @@ const (
 	ResourceBytes Resource = "bytes"
 	// ResourceLines is the number of physical lines.
 	ResourceLines Resource = "lines"
+	// ResourceItems limits structural entries or source exclusions in one pass.
+	ResourceItems Resource = "items"
+	// ResourceDepth limits nesting in a configuration.
+	ResourceDepth Resource = "depth"
+	// ResourceDiagnostics bounds retained diagnostics.
+	ResourceDiagnostics Resource = "diagnostics"
 )
 
-// LimitError reports an exceeded source limit. Observed is the amount observed when the limit was exceeded; it may be a
-// lower bound on the total input size because reading stops early.
+// String returns the resource identifier.
+func (r Resource) String() string { return string(r) }
+
+// Valid reports whether r denotes a known resource.
+func (r Resource) Valid() bool {
+	switch r {
+	case ResourceBytes, ResourceLines, ResourceItems, ResourceDepth, ResourceDiagnostics:
+		return true
+	}
+	return false
+}
+
+// LimitError reports the limit and first observed excess. Observed may be
+// a lower bound on the total because processing stops early.
 type LimitError struct {
 	Resource Resource
 	Limit    int

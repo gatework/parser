@@ -1,0 +1,35 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+                       │ before-focus.txt │           current-focus.txt           │
+                       │      sec/op      │    sec/op      vs base                │
+Ingestion/default/New       38.08m ± 177%    36.97m ± 92%        ~ (p=0.971 n=10)
+Ingestion/default/Read      68.38m ±  63%   102.27m ± 73%        ~ (p=0.739 n=10)
+Ingestion/large/New         278.8m ±  94%    356.1m ± 72%        ~ (p=0.796 n=10)
+Ingestion/large/Read        423.9m ±  55%    376.2m ± 70%        ~ (p=0.529 n=10)
+geomean                     132.4m           150.0m        +13.26%
+
+                       │ before-focus.txt │           current-focus.txt            │
+                       │       B/s        │      B/s        vs base                │
+Ingestion/default/New      424.6Mi ±  64%   433.1Mi ±  48%        ~ (p=0.971 n=10)
+Ingestion/default/Read     273.0Mi ±  85%   156.5Mi ± 273%        ~ (p=0.739 n=10)
+Ingestion/large/New        230.3Mi ± 118%   179.8Mi ± 254%        ~ (p=0.796 n=10)
+Ingestion/large/Read       151.0Mi ± 121%   171.3Mi ± 237%        ~ (p=0.529 n=10)
+geomean                    252.0Mi          213.7Mi         -15.19%
+
+                       │ before-focus.txt │          current-focus.txt           │
+                       │       B/op       │     B/op      vs base                │
+Ingestion/default/New        8.013Mi ± 0%   3.563Mi ± 0%  -55.54% (p=0.000 n=10)
+Ingestion/default/Read       91.26Mi ± 0%   35.53Mi ± 0%  -61.06% (p=0.000 n=10)
+Ingestion/large/New          39.78Mi ± 0%   15.66Mi ± 0%  -60.62% (p=0.000 n=10)
+Ingestion/large/Read         359.4Mi ± 0%   143.6Mi ± 0%  -60.03% (p=0.000 n=10)
+geomean                      56.86Mi        23.10Mi       -59.37%
+
+                       │ before-focus.txt │         current-focus.txt          │
+                       │    allocs/op     │ allocs/op   vs base                │
+Ingestion/default/New          34.00 ± 0%   19.00 ± 0%  -44.12% (p=0.000 n=10)
+Ingestion/default/Read         60.00 ± 0%   39.00 ± 0%  -35.00% (p=0.000 n=10)
+Ingestion/large/New            41.00 ± 0%   21.00 ± 0%  -48.78% (p=0.000 n=10)
+Ingestion/large/Read           73.00 ± 0%   54.00 ± 0%  -26.03% (p=0.000 n=10)
+geomean                        49.71        30.28       -39.09%

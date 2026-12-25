@@ -9,7 +9,7 @@ import (
 func BenchmarkCursorNext(b *testing.B) {
 	for _, name := range []string{"small", "short_lines", "long_line"} {
 		b.Run(name, func(b *testing.B) {
-			content, err := parser.New(benchmarkSource(name), parser.Limits{})
+			content, err := parser.New(b.Context(), benchmarkSource(name), parser.Limits{})
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -19,7 +19,7 @@ func BenchmarkCursorNext(b *testing.B) {
 				cursor.Rewind()
 				total := 0
 				for line, ok := cursor.Next(); ok; line, ok = cursor.Next() {
-					total += len(line.Text)
+					total += len(line.Text())
 				}
 				benchmarkTotal = total
 			}
@@ -29,7 +29,7 @@ func BenchmarkCursorNext(b *testing.B) {
 
 func benchmarkUnparsedCursor(b *testing.B, name, density string) *parser.Cursor {
 	b.Helper()
-	content, err := parser.New(benchmarkSource(name), parser.Limits{})
+	content, err := parser.New(b.Context(), benchmarkSource(name), parser.Limits{})
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -60,7 +60,7 @@ func BenchmarkUnparsedLines(b *testing.B) {
 				for b.Loop() {
 					total := 0
 					for _, line := range cursor.UnparsedLines() {
-						total += len(line.Text)
+						total += len(line.Text())
 					}
 					benchmarkTotal = total
 				}
@@ -92,7 +92,7 @@ func BenchmarkUnparsed(b *testing.B) {
 				for b.Loop() {
 					total := 0
 					for line := range cursor.Unparsed() {
-						total += len(line.Text)
+						total += len(line.Text())
 					}
 					benchmarkTotal = total
 				}
@@ -111,7 +111,7 @@ func BenchmarkNextUnparsed(b *testing.B) {
 					cursor.Rewind()
 					total := 0
 					for line, ok := cursor.NextUnparsed(); ok; line, ok = cursor.NextUnparsed() {
-						total += len(line.Text)
+						total += len(line.Text())
 					}
 					benchmarkTotal = total
 				}
@@ -123,7 +123,7 @@ func BenchmarkNextUnparsed(b *testing.B) {
 func BenchmarkContentCursor(b *testing.B) {
 	for _, name := range []string{"small", "short_lines"} {
 		b.Run(name, func(b *testing.B) {
-			content, err := parser.New(benchmarkSource(name), parser.Limits{})
+			content, err := parser.New(b.Context(), benchmarkSource(name), parser.Limits{})
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -136,7 +136,7 @@ func BenchmarkContentCursor(b *testing.B) {
 }
 
 func BenchmarkSetParsedRange(b *testing.B) {
-	content, err := parser.New(benchmarkSource("short_lines"), parser.Limits{})
+	content, err := parser.New(b.Context(), benchmarkSource("short_lines"), parser.Limits{})
 	if err != nil {
 		b.Fatal(err)
 	}

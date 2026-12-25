@@ -19,7 +19,7 @@ func FuzzContent(f *testing.F) {
 			t.Skip()
 		}
 		limits := parser.Limits{MaxBytes: 64 << 10, MaxLines: 64 << 10}
-		content, err := parser.New(source, limits)
+		content, err := parser.New(t.Context(), source, limits)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -40,7 +40,7 @@ func FuzzContent(f *testing.F) {
 			}
 			return n, nil
 		})
-		streamed, err := parser.Read(reader, limits)
+		streamed, err := parser.Read(t.Context(), reader, limits)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -51,35 +51,35 @@ func FuzzContent(f *testing.F) {
 		end, number := 0, 0
 		for line := range content.All() {
 			number++
-			if line.Number != number || line.StartByte != end || line.EndByte <= end || line.EndByte > len(source) {
+			if line.Number() != number || line.Span().StartByte() != end || line.Span().EndByte() <= end || line.Span().EndByte() > len(source) {
 				t.Fatalf("invalid source partition: %#v", line)
 			}
-			if got, ok := streamed.Line(number); !ok || got != line {
+			if got, ok := streamed.Line(number); !ok || !sameLine(got, line) {
 				t.Fatal("reader chunk boundaries changed a line")
 			}
-			for _, offset := range []int{line.StartByte, line.EndByte - 1} {
+			for _, offset := range []int{line.Span().StartByte(), line.Span().EndByte() - 1} {
 				if got, ok := content.LineAt(offset); !ok || got != line {
 					t.Fatal("byte offset did not identify its line")
 				}
 			}
-			if line.Raw != source[line.StartByte:line.EndByte] || !strings.HasPrefix(line.Raw, line.Text) {
+			if line.Raw() != source[line.Span().StartByte():line.Span().EndByte()] || !strings.HasPrefix(line.Raw(), line.Text()) {
 				t.Fatal("line no longer identifies its original bytes")
 			}
-			if strings.ContainsAny(line.Text, "\r\n") {
+			if strings.ContainsAny(line.Text(), "\r\n") {
 				t.Fatal("Text contains a line ending")
 			}
-			ending := line.Raw[len(line.Text):]
+			ending := line.Raw()[len(line.Text()):]
 			switch ending {
 			case "":
-				if line.Number != content.Len() {
+				if line.Number() != content.Len() {
 					t.Fatal("unterminated line was not the final line")
 				}
 			case "\n", "\r", "\r\n":
 			default:
 				t.Fatalf("Text removed source other than the line ending: %q", ending)
 			}
-			joined.WriteString(line.Raw)
-			end = line.EndByte
+			joined.WriteString(line.Raw())
+			end = line.Span().EndByte()
 		}
 		if joined.String() != source || end != len(source) || content.Text() != source || number != content.Len() {
 			t.Fatal("line partition did not preserve the source")

@@ -1,0 +1,90 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       4	  26274167 ns/op	 638.54 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       4	  27440302 ns/op	 611.41 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       2	 100579333 ns/op	 667.22 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 111016291 ns/op	 604.50 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       5	  22663958 ns/op	 740.26 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       5	  24124925 ns/op	 695.43 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       2	  99006520 ns/op	 677.82 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 100943792 ns/op	 664.81 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       4	  36090031 ns/op	 464.87 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       2	  53993479 ns/op	 310.73 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 159445958 ns/op	 420.89 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 128995208 ns/op	 520.24 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       4	  28370688 ns/op	 591.36 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       3	  33590431 ns/op	 499.46 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 114356834 ns/op	 586.84 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 147003292 ns/op	 456.51 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       4	  34298094 ns/op	 489.16 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       1	 102246916 ns/op	 164.09 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 424638042 ns/op	 158.04 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 345362791 ns/op	 194.31 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       4	  37840260 ns/op	 443.37 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       1	 194696708 ns/op	  86.17 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	1081466541 ns/op	  62.05 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	1221135167 ns/op	  54.96 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       3	 102896514 ns/op	 163.05 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       1	 175991000 ns/op	  95.33 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 359510250 ns/op	 186.67 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 553223584 ns/op	 121.31 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       4	  70798646 ns/op	 236.97 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       1	 102287792 ns/op	 164.02 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 352643125 ns/op	 190.30 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 407030958 ns/op	 164.87 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       3	  52382792 ns/op	 320.28 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       2	 110090667 ns/op	 152.39 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 407126625 ns/op	 164.84 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 600011291 ns/op	 111.85 MB/s	150611768 B/op	      54 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkIngestion/default/New     	       3	  45513264 ns/op	 368.62 MB/s	 3735696 B/op	      19 allocs/op
+BenchmarkIngestion/default/Read    	       1	 118930667 ns/op	 141.07 MB/s	37258168 B/op	      39 allocs/op
+BenchmarkIngestion/large/New       	       1	 494813500 ns/op	 135.62 MB/s	16425104 B/op	      21 allocs/op
+BenchmarkIngestion/large/Read      	       1	 426098833 ns/op	 157.50 MB/s	150611768 B/op	      54 allocs/op
+PASS

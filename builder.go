@@ -3,7 +3,6 @@ package parser
 import (
 	"context"
 	"crypto/sha256"
-	"fmt"
 	"hash"
 )
 
@@ -16,12 +15,11 @@ const scanChunk = 32 << 10
 // at the start of the next piece extends that ending instead of starting
 // another line.
 type contentBuilder struct {
-	limits  Limits
-	ends    []int
-	offset  int
-	hasCR   bool
-	digest  hash.Hash
-	scratch []byte
+	limits Limits
+	ends   []int
+	offset int
+	hasCR  bool
+	digest hash.Hash
 }
 
 // newContentBuilder checks ctx before validating limits, so a cancelled
@@ -41,38 +39,28 @@ func newContentBuilder(ctx context.Context, limits Limits) (contentBuilder, erro
 // remaining returns the number of bytes still accepted by the byte limit.
 func (b *contentBuilder) remaining() int { return b.limits.MaxBytes - b.offset }
 
-// write ingests the next contiguous piece of the source. The byte limit is
-// checked before anything else so that a concurrently observed cancellation
-// cannot hide it; cancellation of ctx is then checked before every scanChunk
-// step.
-func (b *contentBuilder) write(ctx context.Context, piece string) error {
+func (b *contentBuilder) byteLimit(n int) error {
+	return &LimitError{Resource: ResourceBytes, Limit: b.limits.MaxBytes, Observed: b.offset + n}
+}
+
+// write accepts one bounded non-empty piece. Check the byte probe before
+// cancellation, so concurrently observed failures remain inspectable.
+func (b *contentBuilder) write(ctx context.Context, piece []byte) error {
 	if len(piece) > b.remaining() {
-		return &LimitError{Resource: ResourceBytes, Limit: b.limits.MaxBytes, Observed: b.offset + len(piece)}
+		return b.byteLimit(len(piece))
 	}
-	for len(piece) > 0 {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		step := piece[:min(len(piece), scanChunk)]
-		if err := b.index(step); err != nil {
-			return err
-		}
-		if len(b.scratch) < len(step) {
-			// SHA-256 accepts only bytes. Grow geometrically to the largest
-			// piece seen, capped at scanChunk, never to the whole source.
-			b.scratch = make([]byte, min(scanChunk, max(len(step), 2*len(b.scratch))))
-		}
-		n := copy(b.scratch, step)
-		if _, err := b.digest.Write(b.scratch[:n]); err != nil {
-			return fmt.Errorf("parser: hash source: %w", err)
-		}
-		piece = piece[len(step):]
+	if err := ctx.Err(); err != nil {
+		return err
 	}
+	if err := b.index(piece); err != nil {
+		return err
+	}
+	_, _ = b.digest.Write(piece) // hash.Hash.Write never returns an error.
 	return nil
 }
 
 // index records the line endings in text, which starts at b.offset.
-func (b *contentBuilder) index(text string) error {
+func (b *contentBuilder) index(text []byte) error {
 	base := b.offset
 	b.offset += len(text)
 	i := 0
@@ -97,12 +85,25 @@ func (b *contentBuilder) index(text string) error {
 				i++
 			}
 		}
-		b.ends = append(b.ends, base+i+1)
+		b.appendEnd(base + i + 1)
 		if i+1 < len(text) && len(b.ends) == b.limits.MaxLines {
 			return b.lineLimitError()
 		}
 	}
 	return nil
+}
+
+// appendEnd bounds geometric growth by the configured line budget. A string
+// consisting of one long line should never preallocate MaxLines entries.
+func (b *contentBuilder) appendEnd(end int) {
+	if len(b.ends) == cap(b.ends) {
+		n := len(b.ends)
+		size := n + min(max(n, 8), b.limits.MaxLines-n)
+		ends := make([]int, n, size)
+		copy(ends, b.ends)
+		b.ends = ends
+	}
+	b.ends = append(b.ends, end)
 }
 
 func (b *contentBuilder) lineLimitError() error {
@@ -112,18 +113,26 @@ func (b *contentBuilder) lineLimitError() error {
 // finish closes the final unterminated line and returns the Content for text,
 // which must be exactly the bytes written. Cancellation is checked last so
 // that a context cancelled during ingestion never yields a Content.
-func (b *contentBuilder) finish(ctx context.Context, text string) (*Content, error) {
+func (b *contentBuilder) finish(ctx context.Context, text string) (Content, error) {
 	last := 0
 	if len(b.ends) > 0 {
 		last = b.ends[len(b.ends)-1]
 	}
 	if last < b.offset {
-		b.ends = append(b.ends, b.offset)
+		b.appendEnd(b.offset)
 	}
-	content := &Content{text: text, ends: b.ends}
+	// Keep the string header and index in one allocation, while leaving the
+	// text outside the source struct traversed by fmt (see source).
+	storage := &struct {
+		index source
+		text  string
+	}{text: text}
+	content := &storage.index
+	content.text = &storage.text
+	content.ends = b.ends
 	b.digest.Sum(content.digest[:0])
 	if err := ctx.Err(); err != nil {
-		return nil, err
+		return Content{}, err
 	}
-	return content, nil
+	return Content{src: content}, nil
 }

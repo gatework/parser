@@ -62,18 +62,18 @@ func FuzzCursor(f *testing.F) {
 				line, ok := cursor.NextUnparsed()
 				wantPosition = len(lines)
 				if ok {
-					if line.Number <= before || line.Number > len(lines) {
+					if line.Number() <= before || line.Number() > len(lines) {
 						t.Fatal("NextUnparsed returned a line outside the remaining source")
 					}
-					if parsed[line.Number] || line != lines[line.Number-1] {
+					if parsed[line.Number()] || line != lines[line.Number()-1] {
 						t.Fatal("NextUnparsed returned an incorrect or parsed line")
 					}
-					wantPosition = line.Number
+					wantPosition = line.Number()
 				} else if line != (parser.Line{}) {
 					t.Fatal("NextUnparsed returned nonzero data at eof")
 				}
 				for number := before + 1; number <= wantPosition; number++ {
-					if ok && number == line.Number {
+					if ok && number == line.Number() {
 						break
 					}
 					if !parsed[number] {
@@ -166,12 +166,12 @@ func FuzzCursor(f *testing.F) {
 			var unparsed strings.Builder
 			unparsedCount := 0
 			for _, line := range lines {
-				flag, err := cursor.IsParsed(line.Number)
-				if err != nil || flag != parsed[line.Number] {
+				flag, err := cursor.IsParsed(line.Number())
+				if err != nil || flag != parsed[line.Number()] {
 					t.Fatal("operation implicitly changed a parsed flag")
 				}
-				if !parsed[line.Number] {
-					unparsed.WriteString(line.Raw)
+				if !parsed[line.Number()] {
+					unparsed.WriteString(line.Raw())
 					unparsedCount++
 				}
 			}

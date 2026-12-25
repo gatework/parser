@@ -1,0 +1,510 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   71536	      2697 ns/op	 379.63 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      28	   5963625 ns/op	 570.12 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       6	  25819840 ns/op	 649.78 MB/s	   32984 B/op	       4 allocs/op
+BenchmarkRead/small              	   30547	      6630 ns/op	 154.44 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      24	   6750068 ns/op	 503.70 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       6	  30467194 ns/op	 550.66 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	   84576	      1935 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      20	   7872865 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 5884476	        37.16 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  257971	       641.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	      93	   2128914 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	16725775	        12.10 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       6	  25325743 ns/op	 662.46 MB/s	 8402378 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       5	  32286408 ns/op	 519.64 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       2	 103238708 ns/op	 650.04 MB/s	41711048 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       1	 151526500 ns/op	 442.89 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  157636	      1155 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      52	   3670284 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 4693054	        34.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	28217216	         6.028 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	  648541	       286.4 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  102397	      2229 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    2600	     65608 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     253	    715236 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      21	   8005784 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	24021619	         7.210 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 1611433	       112.6 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	  634100	       273.3 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	    4485	     40508 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	     478	    338884 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     306	    690173 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	39461784	         4.390 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 2169294	        80.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  257625	       847.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    6910	     33872 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	     528	    490083 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	      64	   3159331 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	18883677	        12.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 1000000	       151.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  156325	      1161 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    3972	     45953 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     451	    402559 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      49	   3320531 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	80193032	         2.824 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  151322	      1315 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	    7450	     27404 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   72222	      4140 ns/op	 247.32 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      20	   7596860 ns/op	 447.55 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       3	  56892694 ns/op	 294.89 MB/s	   32986 B/op	       4 allocs/op
+BenchmarkRead/small              	   12010	     14354 ns/op	  71.34 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      19	   9364980 ns/op	 363.05 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       3	  94560555 ns/op	 177.42 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	   50941	      3821 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      19	  16457169 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 5032348	        88.05 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  258860	      2114 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	      79	   2196092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	14094800	        13.54 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       6	  27941806 ns/op	 600.43 MB/s	 8402378 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       5	  43937150 ns/op	 381.85 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       1	 299255917 ns/op	 224.25 MB/s	41711056 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       1	 169548959 ns/op	 395.81 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  164689	      1020 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      63	   2893243 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 6371756	        28.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	32529386	         5.106 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	  807612	       193.5 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  114876	      2210 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    2338	     85430 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     120	   1471546 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      18	   9463838 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	25364466	        10.02 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 1605932	       103.2 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	  576014	       334.3 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	    5553	     30529 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	     648	    256003 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     325	    531933 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	54863412	         3.701 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 2619799	        65.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  283488	       576.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    6612	     23459 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	     945	    194515 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	     100	   1829630 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	21486015	         7.751 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 1822634	       109.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  187710	       893.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    5548	     32585 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     651	    299499 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      72	   2448223 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	52357923	         3.045 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  160622	      1012 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	    8066	     24641 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   95175	      1991 ns/op	 514.28 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      31	   6015070 ns/op	 565.25 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       7	  22197006 ns/op	 755.83 MB/s	   32985 B/op	       4 allocs/op
+BenchmarkRead/small              	   38841	      4397 ns/op	 232.91 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      27	   6088858 ns/op	 558.40 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       6	  26302722 ns/op	 637.85 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  159896	      1196 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      27	   6030736 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 7382482	        31.18 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  351856	       563.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	     100	   1855658 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	16579100	        11.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       6	  27047590 ns/op	 620.29 MB/s	 8402378 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       5	  38050200 ns/op	 440.92 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       2	 118864833 ns/op	 564.58 MB/s	41711048 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       1	 184194875 ns/op	 364.34 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  138312	      1315 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      51	   4006976 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 4761100	        42.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	29566155	         6.369 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	  654177	       360.8 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	   10000	     24509 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    2610	    181461 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     214	   1279577 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      18	  21682301 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	26565814	         9.938 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 1341745	       132.5 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	  732550	       746.0 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	    1063	    286355 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	     558	    960732 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     100	   5966638 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	46612501	        27.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 1000000	      1013 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  229354	      4291 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    4497	    120221 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	     186	   1209611 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	      92	   6626598 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	 6282722	        31.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 1000000	       385.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  125944	      4084 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    3638	    212315 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     100	   2286235 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      57	  15277089 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	68575764	        12.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	   91581	      2970 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	    5934	    107542 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   91297	      2172 ns/op	 471.56 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      31	   5004161 ns/op	 679.43 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       8	  20924245 ns/op	 801.81 MB/s	   32984 B/op	       4 allocs/op
+BenchmarkRead/small              	   31678	      5161 ns/op	 198.41 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      22	   7172877 ns/op	 474.01 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       5	  30418750 ns/op	 551.54 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  119554	      1915 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      20	   7996408 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 6070212	        37.24 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  259477	       705.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	      80	   2588771 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	 6117420	        33.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       5	  32895092 ns/op	 510.02 MB/s	 8402377 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       5	  33594800 ns/op	 499.40 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       2	 113688958 ns/op	 590.28 MB/s	41711048 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       2	 136136500 ns/op	 492.95 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  153847	      1143 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      46	   4004224 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 5159268	        41.41 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	31649047	         8.676 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	  738188	       241.3 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  100579	      1872 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    3001	     60283 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     244	    702471 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      22	   7778729 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	26352871	         6.722 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 1778118	       108.9 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	  798225	       249.9 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	    6004	     30662 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	     518	    319919 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     291	    652236 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	42821875	         4.350 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 2449578	        78.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  260962	       689.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    4419	     39537 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	     576	    367144 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	      73	   5381930 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	17257564	        23.20 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 1000000	       386.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  167332	      1871 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    1252	    126997 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     202	    995213 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      50	   5369038 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	48755158	         4.143 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  119970	      2950 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	    7208	     59250 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   76050	      2983 ns/op	 343.28 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      18	  10309192 ns/op	 329.80 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       3	  59219972 ns/op	 283.30 MB/s	   32986 B/op	       4 allocs/op
+BenchmarkRead/small              	   31898	      7236 ns/op	 141.51 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      21	   8072581 ns/op	 421.18 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       4	  42102812 ns/op	 398.48 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	   51224	      3246 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      10	  15370496 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 2683315	        70.92 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  232195	       979.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	      72	   2864444 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	15589251	        14.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       6	  25520597 ns/op	 657.40 MB/s	 8402378 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       5	  33807017 ns/op	 496.26 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       2	 104282688 ns/op	 643.53 MB/s	41711048 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       2	 144181270 ns/op	 465.45 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  154166	      1153 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      55	   3413289 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 5620638	        31.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	29744277	         6.522 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	  776587	       214.1 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  111686	      1579 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    3471	     51616 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     280	    588388 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      24	   7566688 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	24114946	         7.367 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 1609146	       121.8 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	  614876	       551.8 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	    4854	    116523 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	     445	    393522 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     222	   1174288 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	39838802	         6.945 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 1793121	       105.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  212397	      2535 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    4304	     92460 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	     232	    876505 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	      66	   3943107 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	17793374	         9.711 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 1578288	       107.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  209761	       872.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    4453	     39497 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     582	    319737 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      56	   3257056 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	57580818	         2.973 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  176540	      1120 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	    7252	     23170 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   91021	      2035 ns/op	 503.08 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      31	   4960024 ns/op	 685.48 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       7	  21689726 ns/op	 773.51 MB/s	   32985 B/op	       4 allocs/op
+BenchmarkRead/small              	   19497	      7889 ns/op	 129.80 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      26	   6751054 ns/op	 503.63 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       6	  29901424 ns/op	 561.08 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  124030	      1623 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      26	   6300917 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 7129453	        29.41 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  359642	       531.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	     104	   1719563 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	17827004	        10.43 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       7	  24137327 ns/op	 695.07 MB/s	 8402377 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       6	  26733430 ns/op	 627.57 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       2	  92342938 ns/op	 726.74 MB/s	41711048 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       2	 111266479 ns/op	 603.14 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  197023	       925.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      62	   2962270 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 6394826	        28.56 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	38319615	         4.619 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	 1000000	       213.3 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  108218	      1731 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    3649	     49130 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     340	    509807 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      25	   7326065 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	31844547	         5.258 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 1903347	       101.9 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	  545532	       367.7 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	    5152	     53635 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	     711	    235374 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     421	    388841 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	59231349	         3.042 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 3422503	        52.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  408981	       491.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    8872	     20356 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	    1045	    184938 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	     100	   1556121 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	25147714	         7.454 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 2199888	        84.36 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  208180	       872.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    5960	     30327 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     651	    282156 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      75	   2309326 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	63977252	         2.674 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  201178	       862.8 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	    8355	     20814 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	   95676	      1887 ns/op	 542.60 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      36	   4839010 ns/op	 702.62 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	       8	  20368927 ns/op	 823.67 MB/s	   32984 B/op	       4 allocs/op
+BenchmarkRead/small              	   48638	      3586 ns/op	 285.52 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      32	   4960398 ns/op	 685.43 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	       8	  19921365 ns/op	 842.17 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  206132	       957.1 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      31	   5426503 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	 9326001	        23.24 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  399374	       459.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	     120	   1489099 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	22966993	         8.030 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	       8	  19049406 ns/op	 880.72 MB/s	 8402378 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       7	  22420554 ns/op	 748.30 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       2	  75444458 ns/op	 889.51 MB/s	41711048 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       2	  97098354 ns/op	 691.14 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  220387	       815.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      70	   2528834 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 7030597	        24.74 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	41700045	         4.663 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	 1264526	       142.3 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  162885	      1168 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    4286	     39284 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     420	    425329 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      30	   5984167 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	28970737	         5.447 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 2925441	        61.88 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	 1241184	       144.0 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	   10000	     17460 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	    1117	    168806 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     562	    320132 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	67345332	         2.735 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 3888703	        48.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  371871	       445.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	   10000	     17960 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	    1174	    160755 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	     130	   1371968 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	27998498	         6.698 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 2514860	        70.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  281511	       648.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    6644	     26172 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     746	    221690 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	      94	   1815182 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	74486600	         2.155 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  261252	       629.0 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	   10000	     15608 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	  175920	      1033 ns/op	 991.49 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      56	   2775185 ns/op	1225.14 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	      14	  12162810 ns/op	1379.39 MB/s	   32985 B/op	       4 allocs/op
+BenchmarkRead/small              	   77067	      2329 ns/op	 439.71 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      52	   3374820 ns/op	1007.46 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	      10	  15186242 ns/op	1104.76 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  258643	       727.9 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      45	   4098866 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	12910551	        16.43 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  587107	       308.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	     186	    950963 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	33375825	         5.478 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	      13	  13204353 ns/op	1270.58 MB/s	 8402377 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	      10	  15357371 ns/op	1092.45 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       3	  50411278 ns/op	1331.23 MB/s	41711050 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       3	  62528667 ns/op	1073.25 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  326370	       545.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	     100	   1690628 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	10984232	        16.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	58805925	         2.840 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	 1913757	        94.84 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  237776	       778.0 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    7225	     26093 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     667	    272205 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      42	   4305055 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	43391791	         3.714 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 4367160	        41.71 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	 1869711	        95.51 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	   15393	     11668 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	    1537	    115230 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     906	    198635 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	90037500	         1.912 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 5605358	        31.59 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  560071	       310.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	   14019	     12853 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	    1557	    115863 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	     175	   1022463 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	37280587	         4.871 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 3414474	        52.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  370833	       493.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    9153	     19519 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	    1014	    178104 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	     123	   1442283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	98681937	         1.834 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  307249	       598.3 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	   13184	     13605 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	  160531	      1063 ns/op	 962.92 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      54	   2868272 ns/op	1185.38 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	      13	  12283580 ns/op	1365.82 MB/s	   32984 B/op	       4 allocs/op
+BenchmarkRead/small              	   75608	      2343 ns/op	 437.12 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      44	   3414992 ns/op	 995.61 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	      10	  15264192 ns/op	1099.12 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  249523	       734.2 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      43	   4124966 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	12562448	        16.55 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  617125	       297.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	     182	    979931 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	32217648	         5.690 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	      13	  13433990 ns/op	1248.86 MB/s	 8402377 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	      10	  15597883 ns/op	1075.61 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       3	  52278667 ns/op	1283.68 MB/s	41711050 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       3	  64208333 ns/op	1045.17 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  327498	       570.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	     100	   1801089 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	10210786	        17.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	59913464	         2.879 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	 1782505	       100.5 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  225766	       805.3 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    6474	     27427 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     591	    322258 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      40	   4236295 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	43036893	         3.679 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 4152963	        43.38 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	 1812421	       100.1 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	   15080	     11931 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	    1483	    122910 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     788	    225682 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	91912938	         2.425 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 4019916	        53.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  385490	       463.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	    9094	     17308 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	    1240	    135540 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	     156	   1147677 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	32928085	         5.266 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 3225711	        54.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  352094	       543.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    8137	     22610 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	     880	    203274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	     100	   1686358 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	84694243	         2.135 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  271686	       624.1 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	   12819	     14002 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkNew/small      	  156207	      1126 ns/op	 909.07 MB/s	    2248 B/op	      10 allocs/op
+BenchmarkNew/short_lines         	      51	   2981472 ns/op	1140.38 MB/s	 8402384 B/op	      34 allocs/op
+BenchmarkNew/long_line           	      13	  12800356 ns/op	1310.68 MB/s	   32984 B/op	       4 allocs/op
+BenchmarkRead/small              	   66968	      2666 ns/op	 384.02 MB/s	   36040 B/op	      12 allocs/op
+BenchmarkRead/short_lines        	      43	   3691236 ns/op	 921.10 MB/s	26195408 B/op	      53 allocs/op
+BenchmarkRead/long_line          	      10	  16038196 ns/op	1046.08 MB/s	87318752 B/op	      30 allocs/op
+BenchmarkLines/small             	  232545	       816.1 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkLines/short_lines       	      39	   4469891 ns/op	11206656 B/op	       1 allocs/op
+BenchmarkLines/long_line         	10849010	        19.09 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAll/small               	  519004	       345.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/short_lines         	     165	   1113334 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAll/long_line           	26842802	         6.883 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIngestion/default/New   	      10	  16611029 ns/op	1010.00 MB/s	 8402377 B/op	      34 allocs/op
+BenchmarkIngestion/default/Read  	       8	  20024646 ns/op	 837.83 MB/s	95688144 B/op	      60 allocs/op
+BenchmarkIngestion/large/New     	       3	  65628417 ns/op	1022.56 MB/s	41711050 B/op	      41 allocs/op
+BenchmarkIngestion/large/Read    	       2	  85517166 ns/op	 784.74 MB/s	376829392 B/op	      73 allocs/op
+BenchmarkCursorNext/small        	  243578	       736.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/short_lines  	      81	   2333206 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCursorNext/long_line    	 8237325	        21.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/rare         	49935277	         3.753 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedLines/small/sparse       	 1416034	       128.0 ns/op	     352 B/op	       1 allocs/op
+BenchmarkUnparsedLines/small/dense        	  177369	      1047 ns/op	    3456 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/rare   	    5161	     35489 ns/op	  114688 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/sparse 	     480	    378747 ns/op	 1122304 B/op	       1 allocs/op
+BenchmarkUnparsedLines/short_lines/dense  	      32	   5235126 ns/op	10084352 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/rare          	35603025	         4.587 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsedText/small/sparse        	 3216523	        55.69 ns/op	      96 B/op	       1 allocs/op
+BenchmarkUnparsedText/small/dense         	 1457706	       127.7 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/rare    	   12478	     14588 ns/op	   40960 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/sparse  	    1278	    135810 ns/op	  344064 B/op	       1 allocs/op
+BenchmarkUnparsedText/short_lines/dense   	     800	    220263 ns/op	 3063808 B/op	       1 allocs/op
+BenchmarkUnparsed/small/rare              	86588749	         2.198 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/sparse            	 5149207	        33.41 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/small/dense             	  545688	       321.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/rare        	   13902	     12947 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/sparse      	    1585	    115082 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUnparsed/short_lines/dense       	     177	    996568 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/rare          	38132894	         4.703 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/sparse        	 3494342	        51.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/small/dense         	  387627	       470.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/rare    	    9118	     18736 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/sparse  	    1084	    171987 ns/op	       0 B/op	       0 allocs/op
+BenchmarkNextUnparsed/short_lines/dense   	     127	   1401620 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/small              	100000000	         1.731 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContentCursor/short_lines        	  275329	       618.3 ns/op	   27264 B/op	       1 allocs/op
+BenchmarkSetParsedRange                   	   12808	     14102 ns/op	       0 B/op	       0 allocs/op
+PASS

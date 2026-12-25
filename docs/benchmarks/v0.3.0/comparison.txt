@@ -1,0 +1,173 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+                                 │   before.txt   │               after.txt               │
+                                 │     sec/op     │    sec/op      vs base                │
+New/small                           2.013µ ±  48%   1.865µ ±  87%        ~ (p=0.971 n=10)
+New/short_lines                     4.982m ±  52%   4.717m ± 190%        ~ (p=0.853 n=10)
+New/long_line                       21.31m ± 167%   22.18m ± 262%        ~ (p=0.739 n=10)
+Read/small                          4.779µ ±  65%   2.668µ ± 214%        ~ (p=0.143 n=10)
+Read/short_lines                    6.419m ±  47%   5.443m ± 265%        ~ (p=0.684 n=10)
+Read/long_line                      28.10m ±  50%   25.03m ± 418%        ~ (p=0.971 n=10)
+Lines/small                        1409.5n ± 130%   679.5n ± 162%  -51.79% (p=0.023 n=10)
+Lines/short_lines                   6.166m ± 149%   1.917m ±  53%  -68.91% (p=0.000 n=10)
+Lines/long_line                    30.295n ± 134%   5.545n ±  45%  -81.70% (p=0.000 n=10)
+All/small                           547.2n ±  79%   336.7n ± 189%        ~ (p=0.075 n=10)
+All/short_lines                     1.788m ±  45%   1.052m ±  58%  -41.17% (p=0.019 n=10)
+All/long_line                      10.885n ±  48%   8.476n ±  48%        ~ (p=0.218 n=10)
+Ingestion/default/New               24.73m ±  46%   24.21m ±  41%        ~ (p=0.631 n=10)
+Ingestion/default/Read              29.51m ±  47%   25.26m ±  42%        ~ (p=0.393 n=10)
+Ingestion/large/New                 97.79m ±  47%   94.65m ±  43%        ~ (p=0.912 n=10)
+Ingestion/large/Read                123.7m ±  48%   100.1m ±  41%        ~ (p=0.353 n=10)
+CursorNext/small                    972.9n ±  41%   262.9n ±  49%  -72.98% (p=0.000 n=10)
+CursorNext/short_lines             2927.8µ ±  38%   805.4µ ±  40%  -72.49% (p=0.000 n=10)
+CursorNext/long_line               28.670n ±  44%   5.345n ±  45%  -81.36% (p=0.000 n=10)
+UnparsedLines/small/rare            4.885n ±  41%   6.518n ± 113%        ~ (p=0.353 n=10)
+UnparsedLines/small/sparse          203.4n ±  51%   123.9n ±  63%  -39.06% (p=0.043 n=10)
+UnparsedLines/small/dense          1655.0n ±  51%   767.2n ±  96%  -53.64% (p=0.011 n=10)
+UnparsedLines/short_lines/rare      50.37µ ±  70%   30.67µ ±  64%        ~ (p=0.052 n=10)
+UnparsedLines/short_lines/sparse    549.1µ ± 133%   270.3µ ± 120%  -50.78% (p=0.019 n=10)
+UnparsedLines/short_lines/dense     7.446m ±  42%   2.339m ± 150%  -68.59% (p=0.000 n=10)
+UnparsedText/small/rare             6.085n ±  63%   8.724n ± 177%        ~ (p=0.481 n=10)
+UnparsedText/small/sparse           102.5n ±  58%   119.1n ± 199%        ~ (p=0.529 n=10)
+UnparsedText/small/dense            261.6n ± 111%   350.8n ±  73%        ~ (p=0.971 n=10)
+UnparsedText/short_lines/rare       30.60µ ± 281%   29.83µ ±  81%        ~ (p=0.631 n=10)
+UnparsedText/short_lines/sparse     245.7µ ±  60%   293.3µ ±  63%        ~ (p=0.796 n=10)
+UnparsedText/short_lines/dense      460.4µ ± 155%   522.4µ ±  58%        ~ (p=1.000 n=10)
+Unparsed/small/rare                 3.372n ± 106%   3.889n ±  51%        ~ (p=0.988 n=10)
+Unparsed/small/sparse               59.22n ±  78%   42.61n ±  59%        ~ (p=0.143 n=10)
+Unparsed/small/dense                533.6n ± 375%   367.8n ± 198%        ~ (p=0.218 n=10)
+Unparsed/short_lines/rare           21.91µ ± 322%   18.44µ ± 237%        ~ (p=0.315 n=10)
+Unparsed/short_lines/sparse         189.7µ ± 362%   141.4µ ± 221%        ~ (p=0.280 n=10)
+Unparsed/short_lines/dense          1.693m ± 218%   1.035m ± 152%        ~ (p=0.075 n=10)
+NextUnparsed/small/rare             7.603n ± 205%   3.441n ±  43%  -54.74% (p=0.000 n=10)
+NextUnparsed/small/sparse           95.93n ± 302%   41.35n ±  70%  -56.89% (p=0.004 n=10)
+NextUnparsed/small/dense            872.2n ± 115%   367.9n ± 135%  -57.82% (p=0.004 n=10)
+NextUnparsed/short_lines/rare       31.46µ ± 304%   23.75µ ±  41%        ~ (p=0.075 n=10)
+NextUnparsed/short_lines/sparse     290.8µ ± 242%   151.5µ ± 128%  -47.90% (p=0.011 n=10)
+NextUnparsed/short_lines/dense      2.379m ± 126%   1.206m ±  49%  -49.32% (p=0.009 n=10)
+ContentCursor/small                 2.749n ±  51%   2.694n ±  37%        ~ (p=0.529 n=10)
+ContentCursor/short_lines           937.4n ± 215%   944.9n ±  62%        ~ (p=0.684 n=10)
+SetParsedRange                      21.99µ ± 169%   21.79µ ±  76%        ~ (p=0.529 n=10)
+geomean                             16.19µ          10.85µ         -33.00%
+
+                       │   before.txt   │               after.txt                │
+                       │      B/s       │      B/s        vs base                │
+New/small                485.1Mi ±  89%   528.6Mi ±  81%        ~ (p=0.971 n=10)
+New/short_lines          650.8Mi ±  74%   697.3Mi ±  74%        ~ (p=0.853 n=10)
+New/long_line            751.2Mi ±  73%   724.8Mi ±  74%        ~ (p=0.739 n=10)
+Read/small               205.7Mi ± 103%   367.1Mi ± 108%        ~ (p=0.143 n=10)
+Read/short_lines         506.4Mi ±  87%   596.7Mi ±  78%        ~ (p=0.684 n=10)
+Read/long_line           571.7Mi ±  83%   640.2Mi ±  81%        ~ (p=0.971 n=10)
+Ingestion/default/New    647.3Mi ±  84%   665.7Mi ±  68%        ~ (p=0.631 n=10)
+Ingestion/default/Read   547.0Mi ±  88%   640.1Mi ±  72%        ~ (p=0.393 n=10)
+Ingestion/large/New      656.5Mi ±  86%   682.5Mi ±  73%        ~ (p=0.912 n=10)
+Ingestion/large/Read     522.7Mi ±  91%   639.5Mi ±  69%        ~ (p=0.353 n=10)
+geomean                  529.0Mi          608.6Mi         +15.04%
+
+                                 │   before.txt    │                 after.txt                 │
+                                 │      B/op       │     B/op      vs base                     │
+New/small                           2.195Ki ± 0%     2.141Ki ± 0%    -2.49% (p=0.000 n=10)
+New/short_lines                     8.013Mi ± 0%     3.563Mi ± 0%   -55.54% (p=0.000 n=10)
+New/long_line                       32.21Ki ± 0%     32.27Ki ± 0%    +0.17% (p=0.000 n=10)
+Read/small                         35.195Ki ± 0%     6.203Ki ± 0%   -82.38% (p=0.000 n=10)
+Read/short_lines                    24.98Mi ± 0%     10.78Mi ± 0%   -56.86% (p=0.000 n=10)
+Read/long_line                      83.27Mi ± 0%     32.00Mi ± 0%   -61.57% (p=0.000 n=10)
+Lines/small                         4.000Ki ± 0%     1.125Ki ± 0%   -71.88% (p=0.000 n=10)
+Lines/short_lines                  10.688Mi ± 0%     3.055Mi ± 0%   -71.42% (p=0.000 n=10)
+Lines/long_line                       64.00 ± 0%        0.00 ± 0%  -100.00% (p=0.000 n=10)
+All/small                             0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+All/short_lines                       0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+All/long_line                         0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Ingestion/default/New               8.013Mi ± 0%     3.563Mi ± 0%   -55.54% (p=0.000 n=10)
+Ingestion/default/Read              91.26Mi ± 0%     35.53Mi ± 0%   -61.06% (p=0.000 n=10)
+Ingestion/large/New                 39.78Mi ± 0%     15.66Mi ± 0%   -60.62% (p=0.000 n=10)
+Ingestion/large/Read                359.4Mi ± 0%     143.6Mi ± 0%   -60.03% (p=0.000 n=10)
+CursorNext/small                      0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+CursorNext/short_lines                0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+CursorNext/long_line                  0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/small/rare              0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/small/sparse           352.00 ± 0%       96.00 ± 0%   -72.73% (p=0.000 n=10)
+UnparsedLines/small/dense           3.375Ki ± 0%     1.000Ki ± 0%   -70.37% (p=0.000 n=10)
+UnparsedLines/short_lines/rare     112.00Ki ± 0%     32.00Ki ± 0%   -71.43% (p=0.000 n=10)
+UnparsedLines/short_lines/sparse   1096.0Ki ± 0%     320.0Ki ± 0%   -70.80% (p=0.000 n=10)
+UnparsedLines/short_lines/dense     9.617Mi ± 0%     2.750Mi ± 0%   -71.41% (p=0.000 n=10)
+UnparsedText/small/rare               0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/small/sparse             96.00 ± 0%       96.00 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/small/dense            1.000Ki ± 0%     1.000Ki ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/short_lines/rare       40.00Ki ± 0%     40.00Ki ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/short_lines/sparse     336.0Ki ± 0%     336.0Ki ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/short_lines/dense      2.922Mi ± 0%     2.922Mi ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/small/rare                   0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/small/sparse                 0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/small/dense                  0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/short_lines/rare             0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/short_lines/sparse           0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/short_lines/dense            0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/small/rare               0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/small/sparse             0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/small/dense              0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/short_lines/rare         0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/short_lines/sparse       0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/short_lines/dense        0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+ContentCursor/small                   0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+ContentCursor/short_lines           26.62Ki ± 0%     26.62Ki ± 0%         ~ (p=1.000 n=10) ¹
+SetParsedRange                        0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+geomean                                          ²                 ?                       ² ³
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+³ ratios must be >0 to compute geomean
+
+                                 │  before.txt   │                after.txt                │
+                                 │   allocs/op   │ allocs/op   vs base                     │
+New/small                          10.000 ± 0%     7.000 ± 0%   -30.00% (p=0.000 n=10)
+New/short_lines                     34.00 ± 0%     19.00 ± 0%   -44.12% (p=0.000 n=10)
+New/long_line                       4.000 ± 0%     4.000 ± 0%         ~ (p=1.000 n=10) ¹
+Read/small                         12.000 ± 0%     9.000 ± 0%   -25.00% (p=0.000 n=10)
+Read/short_lines                    53.00 ± 0%     35.00 ± 0%   -33.96% (p=0.000 n=10)
+Read/long_line                      30.00 ± 0%     24.00 ± 0%   -20.00% (p=0.000 n=10)
+Lines/small                         1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+Lines/short_lines                   1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+Lines/long_line                     1.000 ± 0%     0.000 ± 0%  -100.00% (p=0.000 n=10)
+All/small                           0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+All/short_lines                     0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+All/long_line                       0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Ingestion/default/New               34.00 ± 0%     19.00 ± 0%   -44.12% (p=0.000 n=10)
+Ingestion/default/Read              60.00 ± 0%     39.00 ± 0%   -35.00% (p=0.000 n=10)
+Ingestion/large/New                 41.00 ± 0%     21.00 ± 0%   -48.78% (p=0.000 n=10)
+Ingestion/large/Read                73.00 ± 0%     54.00 ± 0%   -26.03% (p=0.000 n=10)
+CursorNext/small                    0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+CursorNext/short_lines              0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+CursorNext/long_line                0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/small/rare            0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/small/sparse          1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/small/dense           1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/short_lines/rare      1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/short_lines/sparse    1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedLines/short_lines/dense     1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/small/rare             0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/small/sparse           1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/small/dense            1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/short_lines/rare       1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/short_lines/sparse     1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+UnparsedText/short_lines/dense      1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/small/rare                 0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/small/sparse               0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/small/dense                0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/short_lines/rare           0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/short_lines/sparse         0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Unparsed/short_lines/dense          0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/small/rare             0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/small/sparse           0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/small/dense            0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/short_lines/rare       0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/short_lines/sparse     0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+NextUnparsed/short_lines/dense      0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+ContentCursor/small                 0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+ContentCursor/short_lines           1.000 ± 0%     1.000 ± 0%         ~ (p=1.000 n=10) ¹
+SetParsedRange                      0.000 ± 0%     0.000 ± 0%         ~ (p=1.000 n=10) ¹
+geomean                                        ²               ?                       ² ³
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+³ ratios must be >0 to compute geomean

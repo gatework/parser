@@ -2,6 +2,9 @@
 
 Follow [the gatework Go engineering standard](../go-standards/STANDARD.md) (go-standards/STANDARD.md); this file adds only what is specific to parser.
 
+This module is pre-production and does not promise API compatibility (GEN-1).
+Document breaking changes and their migration in the same change.
+
 Use `golang-how-to` for Go work and select the relevant secondary skills.
 
 Before changing public behavior, read README.md for line, cursor and ownership

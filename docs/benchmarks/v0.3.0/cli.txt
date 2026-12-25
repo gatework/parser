@@ -1,0 +1,45 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser
+cpu: Apple M5
+BenchmarkView/exclude         	    1567	    197614 ns/op	 207.27 MB/s	  237648 B/op	       5 allocs/op
+BenchmarkView/spans           	    4480	     42074 ns/op	       0 B/op	       0 allocs/op
+BenchmarkView/coverage        	     586	    392131 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/gatework/parser	1.303s
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser/config
+cpu: Apple M5
+BenchmarkParse/flat         	     633	    612117 ns/op	  60.22 MB/s	  523832 B/op	      12 allocs/op
+BenchmarkParse/indent       	     637	    761978 ns/op	  37.63 MB/s	  523928 B/op	      14 allocs/op
+BenchmarkParse/pairs        	     240	   1313729 ns/op	  31.18 MB/s	  524520 B/op	      18 allocs/op
+BenchmarkParse/braces       	     100	   2420132 ns/op	  12.27 MB/s	  523928 B/op	      14 allocs/op
+BenchmarkTreeWalk           	    3066	    109101 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/gatework/parser/config	2.344s
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser/field
+cpu: Apple M5
+BenchmarkSplit 	  305412	      1293 ns/op	  36.36 MB/s	     616 B/op	       5 allocs/op
+BenchmarkParse 	     100	   3493768 ns/op	  17.46 MB/s	  683368 B/op	    7011 allocs/op
+PASS
+ok  	github.com/gatework/parser/field	1.610s
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser/table
+cpu: Apple M5
+BenchmarkParse/fixed         	     100	   1797177 ns/op	  47.88 MB/s	 2629775 B/op	    4120 allocs/op
+BenchmarkParse/whitespace    	     100	   3072646 ns/op	  20.00 MB/s	 2629584 B/op	    4113 allocs/op
+BenchmarkParse/pages         	      38	   4158043 ns/op	  35.22 MB/s	 2908307 B/op	   12700 allocs/op
+PASS
+ok  	github.com/gatework/parser/table	1.278s
+goos: darwin
+goarch: arm64
+pkg: github.com/gatework/parser/terminal
+cpu: Apple M5
+BenchmarkClean/plain         	    1496	    850959 ns/op	  19.98 MB/s	      24 B/op	       0 allocs/op
+BenchmarkClean/color         	     145	   4888100 ns/op	   6.14 MB/s	  795335 B/op	    3035 allocs/op
+PASS
+ok  	github.com/gatework/parser/terminal	2.434s
